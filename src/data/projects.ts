@@ -8,39 +8,50 @@ const attractions = shot('reactnative-attractionsguide', 'master', 'hero.png')
 
 export const projects: Project[] = [
   {
-    title: 'Eda Clone',
+    title: 'Platform',
     description:
-      'Админ-панель, API и схема PostgreSQL для сервиса доставки еды: роли и RLS, дашборды на SQL-функциях, модификаторы товаров, загрузка изображений.',
-    stack: ['Next.js', 'Supabase', 'PostgreSQL', 'TypeScript', 'Recharts'],
+      'Схема PostgreSQL с RLS, REST API и админ-панель для сервиса доставки еды: роли, дашборды на SQL-функциях, модификаторы товаров, загрузка изображений.',
+    stack: ['Next.js 16', 'Supabase', 'PostgreSQL', 'TypeScript', 'Recharts'],
     year: '2026',
     hue: '#8a5a4a',
-    devices: { mac: {} },
+    devices: {
+      mac: { src: '/screenshots/platform/dashboard.webp' },
+      phones: [{ src: '/screenshots/platform/modifiers.webp', bar: { top: '#e7e7e7', bottom: '#e4e4e4' } }],
+    },
     group: 'commercial',
     layout: 'wide',
     intro: {
-      title: 'Eda Clone',
+      title: 'Platform',
       lead: 'Схема БД, API и админка для доставки еды',
     },
   },
   {
-    title: 'Sitim Web',
+    title: 'Customer App',
     description:
-      'Frontend с входом по телефону: OTP, hCaptcha, сессии на Redux Toolkit и UI-компоненты на Tailwind v4.',
-    stack: ['Next.js', 'TypeScript', 'Redux Toolkit', 'Tailwind v4', 'hCaptcha'],
+      'Клиентское веб-приложение с входом по телефону: двухшаговый OTP, hCaptcha, сессии и UI-компоненты на Tailwind v4.',
+    stack: ['Next.js 16', 'TypeScript', 'RTK Query', 'Tailwind v4', 'hCaptcha'],
     year: '2026',
     hue: '#5d6190',
-    devices: { phones: [{}, {}] },
+    devices: {
+      phones: [
+        { src: '/screenshots/customer-app/register.webp', bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
+        { src: '/screenshots/customer-app/otp.webp', bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
+      ],
+    },
     group: 'commercial',
     layout: 'half',
   },
   {
-    title: 'Delivery CRM',
+    title: 'CRM Storefront',
     description:
-      'Frontend CRM-системы доставки на React и Inertia: корзина, чекаут и конфигуратор товаров с мобильной адаптацией.',
-    stack: ['React', 'TypeScript', 'Inertia.js', 'Laravel', 'Tailwind'],
+      'Frontend клиентского витрины на React и Inertia: корзина, чекаут и конфигуратор товаров с мобильной адаптацией.',
+    stack: ['React', 'TypeScript', 'Inertia.js', 'Laravel 12', 'Tailwind'],
     year: '2026',
     hue: '#85703c',
-    devices: { mac: {}, phones: [{}] },
+    devices: {
+      mac: { src: '/screenshots/crm-storefront/storefront.webp' },
+      phones: [{ src: '/screenshots/crm-storefront/checkout.webp', bar: { top: '#ebebeb', bottom: '#ffffff' } }],
+    },
     group: 'commercial',
     layout: 'half',
   },
@@ -70,10 +81,10 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'Weather Dashboard',
+    title: 'VueWeather',
     description:
-      'Погодный и экологический дашборд с расчётом AQI по EPA-логике и интерактивными графиками прогноза.',
-    stack: ['Vue 3', 'TypeScript', 'Chart.js', 'PrimeVue'],
+      'Демо дашборда прогноза погоды: графики Chart.js, типизированный API, кэш запросов, состояние в URL.',
+    stack: ['Vue 3', 'TypeScript', 'Vite', 'Vue Router', 'Chart.js'],
     year: '2025',
     hue: '#4a7d9a',
     group: 'personal',
@@ -111,9 +122,9 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'Attractions Guide',
+    title: 'Tourist Guide',
     description:
-      'Мобильный гид по достопримечательностям: каталог с фильтрами, карта с кастомными маркерами, маршруты через Google Directions.',
+      'Мобильный гид по достопримечательностям (магистерская, ДВФУ): каталог с фильтрами, карта с кастомными маркерами, маршруты через Google Directions.',
     stack: ['React Native', 'Expo', 'Firebase', 'Google Maps'],
     year: '2025',
     hue: '#6f7d44',

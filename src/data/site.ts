@@ -18,17 +18,17 @@ export const site = {
       {
         title: 'Данные',
         text: 'PostgreSQL в Supabase: схема на 12 таблиц, 24 RLS-политики, роли admin и superadmin. Аналитику для дашбордов считаю SQL-функциями, а не на клиенте.',
-        projects: ['Eda Clone'],
+        projects: ['Platform'],
       },
       {
         title: 'API',
         text: 'Серверная логика на Next.js и Express 5: валидация входа на Zod, загрузка изображений, Twitch и YouTube API, живая очередь через SSE.',
-        projects: ['Eda Clone', 'StreamQueue'],
+        projects: ['Platform', 'StreamQueue'],
       },
       {
         title: 'Интерфейс',
         text: 'React и Next.js: дашборды с таблицами и графиками, формы, корзина и чекаут, вход по телефону с OTP. Состояние на Redux Toolkit, адаптив под телефон.',
-        projects: ['Sitim Web', 'Delivery CRM'],
+        projects: ['Customer App', 'CRM Storefront'],
       },
     ],
   },
