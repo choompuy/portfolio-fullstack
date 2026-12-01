@@ -20,4 +20,38 @@ export function siteHeader(headerSelector: string, sentinelSelector: string) {
 
   if (document.readyState === 'complete') enableTransitions()
   else window.addEventListener('load', enableTransitions, { once: true })
+
+  initMenu(header)
+}
+
+/** Меню разделов на телефоне: закрывается по ссылке, Escape, клику мимо и на широком экране */
+function initMenu(header: HTMLElement) {
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')
+  const menu = header.querySelector<HTMLElement>('#site-menu')
+  if (!toggle || !menu) return
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню')
+    header.toggleAttribute('data-open', open)
+    menu.hidden = !open
+  }
+  const isOpen = () => !menu.hidden
+
+  toggle.addEventListener('click', () => setOpen(!isOpen()))
+  menu.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setOpen(false)
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      setOpen(false)
+      toggle.focus()
+    }
+  })
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !header.contains(event.target as Node)) setOpen(false)
+  })
+  matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false)
+  })
 }

@@ -16,21 +16,19 @@ const fill = 'absolute inset-0 size-full object-cover object-top'
 
 {screen.kind === 'empty' && <Wall />}
 {
-  screen.kind === 'plain' &&
-    (screen.remote ? (
-      <Image
-        src={screen.src}
-        alt={alt}
-        inferSize
-        widths={widths}
-        sizes={sizes}
-        loading="lazy"
-        decoding="async"
-        class={fill}
-      />
-    ) : (
-      <img src={screen.src} alt={alt} loading="lazy" decoding="async" class={fill} />
-    ))
+  screen.kind === 'plain' && (
+    <Image
+      src={screen.src}
+      alt={alt}
+      inferSize={typeof screen.src === 'string'}
+      widths={widths}
+      sizes={sizes}
+      format="webp"
+      loading="lazy"
+      decoding="async"
+      class={fill}
+    />
+  )
 }
 {
   screen.kind === 'sheet' && (

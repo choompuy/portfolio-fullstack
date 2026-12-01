@@ -3,9 +3,9 @@ export interface NavItem {
   href: string
 }
 
-/** Один экран устройства: https-ссылка на картинку или путь из public/ */
+/** Один экран устройства: https-ссылка на картинку или импорт из src/assets */
 export interface Shot {
-  src?: string
+  src?: string | ImageMetadata
   /** Если картинка склеена из нескольких экранов подряд: какой взять и сколько их всего */
   sheet?: { index: number; panels: number; gap?: number; pad?: number }
   /** Цвета полос над и под скриншотом в iPhone: берут из верхней и нижней кромки картинки */

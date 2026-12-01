@@ -7,6 +7,8 @@ const inter = (subset) => `./src/assets/fonts/inter-${subset}-wght-normal.woff2`
 
 // https://astro.build/config
 export default defineConfig({
+  // Адрес сайта: из него собираются canonical и абсолютные ссылки для og-тегов
+  site: 'https://choompuy-portfolio.vercel.app',
   image: {
     domains: ['raw.githubusercontent.com']
   },

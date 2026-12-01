@@ -1,4 +1,10 @@
 import type { Project } from '../types'
+import platformDashboard from '../assets/screenshots/platform/dashboard.webp'
+import platformModifiers from '../assets/screenshots/platform/modifiers.webp'
+import customerRegister from '../assets/screenshots/customer-app/register.webp'
+import customerOtp from '../assets/screenshots/customer-app/otp.webp'
+import crmStorefront from '../assets/screenshots/crm-storefront/storefront.webp'
+import crmCheckout from '../assets/screenshots/crm-storefront/checkout.webp'
 
 const shot = (repo: string, branch: string, file: string) =>
   `https://raw.githubusercontent.com/choompuy/${repo}/${branch}/docs/screenshots/${file}`
@@ -10,13 +16,13 @@ export const projects: Project[] = [
   {
     title: 'Platform',
     description:
-      'Схема PostgreSQL с RLS, REST API и админ-панель для сервиса доставки еды: роли, дашборды на SQL-функциях, модификаторы товаров, загрузка изображений.',
+      '12 таблиц PostgreSQL, 24 RLS-политики и роли admin и superadmin. Аналитика дашбордов считается SQL-функциями, есть модификаторы товаров и загрузка изображений.',
     stack: ['Next.js 16', 'Supabase', 'PostgreSQL', 'TypeScript', 'Recharts'],
     year: '2026',
     hue: '#8a5a4a',
     devices: {
-      mac: { src: '/screenshots/platform/dashboard.webp' },
-      phones: [{ src: '/screenshots/platform/modifiers.webp', bar: { top: '#e7e7e7', bottom: '#e4e4e4' } }],
+      mac: { src: platformDashboard },
+      phones: [{ src: platformModifiers, bar: { top: '#e7e7e7', bottom: '#e4e4e4' } }],
     },
     group: 'commercial',
     layout: 'wide',
@@ -34,8 +40,8 @@ export const projects: Project[] = [
     hue: '#5d6190',
     devices: {
       phones: [
-        { src: '/screenshots/customer-app/register.webp', bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
-        { src: '/screenshots/customer-app/otp.webp', bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
+        { src: customerRegister, bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
+        { src: customerOtp, bar: { top: '#f9f9f9', bottom: '#f9f9f9' } },
       ],
     },
     group: 'commercial',
@@ -44,13 +50,13 @@ export const projects: Project[] = [
   {
     title: 'CRM Storefront',
     description:
-      'Frontend клиентского витрины на React и Inertia: корзина, чекаут и конфигуратор товаров с мобильной адаптацией.',
+      'Frontend клиентской витрины на React и Inertia: корзина, чекаут и конфигуратор товаров с мобильной адаптацией.',
     stack: ['React', 'TypeScript', 'Inertia.js', 'Laravel 12', 'Tailwind'],
     year: '2026',
     hue: '#85703c',
     devices: {
-      mac: { src: '/screenshots/crm-storefront/storefront.webp' },
-      phones: [{ src: '/screenshots/crm-storefront/checkout.webp', bar: { top: '#ebebeb', bottom: '#ffffff' } }],
+      mac: { src: crmStorefront },
+      phones: [{ src: crmCheckout, bar: { top: '#ebebeb', bottom: '#ffffff' } }],
     },
     group: 'commercial',
     layout: 'half',
@@ -67,8 +73,9 @@ export const projects: Project[] = [
       phones: [
         {
           src: shot('stream-queue', 'main', 'mobile.png'),
-          sheet: { index: 0, panels: 3, gap: 17, pad: 8 },
-          bar: { top: '#15191b', bottom: '#23272a' },
+          // Панель настроек: на дашборде видна заглушка YouTube-плеера
+          sheet: { index: 2, panels: 3, gap: 17, pad: 8 },
+          bar: { top: '#15191b', bottom: '#0d1012' },
         },
       ],
     },

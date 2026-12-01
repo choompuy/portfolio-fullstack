@@ -31,7 +31,30 @@ import Button from './button.astro'
       ))
     }
   </nav>
-  <Button href="#contacts" variant="primary" data-intro="focus" data-step="2">Связаться</Button>
+  <div class="flex items-center gap-2" data-intro="focus" data-step="2">
+    <!-- На телефоне ссылки на разделы прячутся в меню, на узком экране туда же уходит «Связаться» -->
+    <button
+      type="button"
+      class="menu-toggle btn border border-line-strong bg-soft hover:bg-ink/10 md:hidden"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label="Меню"
+    >
+      <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <Button href="#contacts" variant="primary" class="max-sm:hidden">Связаться</Button>
+  </div>
+
+  <nav id="site-menu" aria-label="Разделы" class="menu md:hidden" hidden>
+    {
+      nav.map((item) => (
+        <a href={item.href} class="menu-link">
+          {item.label}
+        </a>
+      ))
+    }
+    <a href="#contacts" class="menu-link menu-link--primary sm:hidden">Связаться</a>
+  </nav>
 </header>
 
 <script>
@@ -70,7 +93,7 @@ import Button from './button.astro'
   }
 
   .header[data-state='docked'] :global(.brand) {
-    padding-inline: 1.5rem 0;
+    padding-inline: 1rem 0;
   }
 
   /* Переходы включает data-ready, чтобы шапка не анимировалась при загрузке страницы */
@@ -80,6 +103,77 @@ import Button from './button.astro'
       backdrop-filter;
     transition-duration: 0.6s;
     transition-timing-function: var(--ease-out);
+  }
+
+  /* Кнопка меню: две полоски, в открытом виде крестик */
+  .menu-toggle {
+    width: 2.75rem;
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .menu-icon {
+    display: grid;
+    gap: 0.3125rem;
+    width: 1rem;
+  }
+
+  .menu-icon i {
+    display: block;
+    height: 0.09375rem;
+    border-radius: 9999px;
+    background: currentColor;
+    transition: translate 0.25s var(--ease-out), rotate 0.25s var(--ease-out);
+  }
+
+  .header[data-open] .menu-icon i:first-child {
+    translate: 0 0.203125rem;
+    rotate: 45deg;
+  }
+
+  .header[data-open] .menu-icon i:last-child {
+    translate: 0 -0.203125rem;
+    rotate: -45deg;
+  }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-panel);
+    /* Почти сплошной фон: у шапки свой backdrop-filter, вложенное размытие страницу не видит */
+    background-color: color-mix(in srgb, var(--color-page) 96%, transparent);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  .menu-link {
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 1.125rem;
+    transition: background-color 0.2s;
+  }
+
+  .menu-link:hover {
+    background-color: var(--color-soft);
+  }
+
+  .menu-link--primary {
+    margin-top: 0.25rem;
+    background-color: var(--color-ink);
+    color: var(--color-page);
+    font-weight: 500;
+  }
+
+  .menu-link--primary:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 85%, transparent);
   }
 
   .header[data-ready] :global(.brand) {

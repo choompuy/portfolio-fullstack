@@ -7,6 +7,8 @@ import { afterHero } from './ready'
  * рисуются только видимые блоки, контекст создаётся при приближении блока к экрану,
  * на скрытой вкладке пауза. Появление считает сам шейдер: "dissolve" (растворение по шуму)
  * или "ignite" (разгорание из центра до самых краёв).
+ * Если WebGL работает программно (без видеокарты) или кадр рисуется дольше SLOW_FRAME,
+ * градиенты становятся статичными: один готовый кадр без движения и появления.
  */
 type Rgb = [number, number, number]
 
@@ -26,6 +28,7 @@ const MAX_WIDTH = 720
 const FRAME = 1000 / 30
 const SPEED = 0.35 // скорость движения градиента: чем меньше, тем спокойнее
 const DURATION = 2400 // длительность появления, мс
+const SLOW_FRAME = 20 // мс на кадр: дольше значит рендер без видеокарты
 
 const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
 const FRAG = `
@@ -68,6 +71,10 @@ void main(){
 }`
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+/** null: ещё не замеряли, true: кадр слишком дорогой, рисуем статично */
+let slow: boolean | null = null
+/** Без движения: пользователь просил или видеокарта не тянет */
+const still = () => reduce || slow === true
 const live = new Set<Gradient>()
 const gradients = new WeakMap<Element, Gradient>()
 const failed = new WeakSet<Element>()
@@ -172,7 +179,7 @@ function create(host: HTMLElement): Gradient | null {
       g.dirty = false
     },
     t: Math.random() * 40,
-    rev: reduce || done ? 1 : 0,
+    rev: still() || done ? 1 : 0,
     start: null,
     revealed: done,
     dirty: true,
@@ -188,10 +195,17 @@ function create(host: HTMLElement): Gradient | null {
   }
   resize()
   if (looksBroken(gl)) return null
+  // Первый контекст замеряет скорость (шейдер уже скомпилирован кадром выше).
+  // Это происходит до появления любых градиентов, поэтому дальше хватает флага
+  if (slow === null) slow = isSoftware(gl) || frameCost(gl, g.draw) > SLOW_FRAME
+  if (slow) {
+    g.rev = 1
+    g.draw()
+  }
   new ResizeObserver(resize).observe(host)
 
   // Зерно привязано к появлению градиента: пока он не начался, зерна нет (--rev: 0..1)
-  host.style.setProperty('--rev', reduce || done ? '1' : '0')
+  host.style.setProperty('--rev', still() || done ? '1' : '0')
   host.prepend(canvas)
   host.classList.add('is-gl')
   canvas.addEventListener('webglcontextlost', (event) => {
@@ -207,6 +221,27 @@ function looksBroken(gl: WebGLRenderingContext) {
   gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
   // Фон страницы тёмный, поэтому белый кадр это брак
   return pixel[0] > 200 && pixel[1] > 200 && pixel[2] > 200
+}
+
+/** Программный WebGL (без видеокарты) узнаём по имени рендерера, если браузер его отдаёт */
+function isSoftware(gl: WebGLRenderingContext) {
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  if (!info) return false
+  const renderer = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)
+}
+
+/** Время одного кадра: readPixels ждёт, пока кадр дорисуется. Берём лучший из двух */
+function frameCost(gl: WebGLRenderingContext, draw: () => void) {
+  const pixel = new Uint8Array(4)
+  let best = Infinity
+  for (let i = 0; i < 2; i++) {
+    const start = performance.now()
+    draw()
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel)
+    best = Math.min(best, performance.now() - start)
+  }
+  return best
 }
 
 /** Возвращаем блоку запасное CSS-свечение и убираем канвас */
@@ -266,6 +301,7 @@ function loop(now: number) {
   if (document.hidden || acc < FRAME - 2) return
   const step = acc / 1000
   acc = 0
+  const moving = !still()
 
   live.forEach((g) => {
     if (g.start !== null && now >= g.start) {
@@ -275,7 +311,7 @@ function loop(now: number) {
       if (p >= 1) g.start = null
       g.dirty = true
     }
-    if (!reduce) {
+    if (moving) {
       g.t += step * SPEED
       g.dirty = true
     }
@@ -318,7 +354,7 @@ export function initGradients(selector = '[data-gradient]') {
         if (!g || g.revealed) continue
         g.revealed = true
         revealObserver.unobserve(host)
-        if (reduce) continue
+        if (still()) continue
 
         const begin = () => {
           // Подстраиваемся под задержку карточки, чтобы градиент и карточка появлялись вместе
@@ -350,7 +386,7 @@ export function initGradients(selector = '[data-gradient]') {
       if (g) {
         g.revealed = true
         live.add(g)
-        if (!reduce) g.start = performance.now()
+        if (!still()) g.start = performance.now()
       }
     }
     liveObserver.observe(host)

@@ -1,43 +1,49 @@
-# Astro Starter Kit: Minimal
+# Портфолио: Васильев Айхал, Fullstack Developer
 
-```sh
-npm create astro@latest -- --template minimal
-```
+**Сайт:** https://choompuy-portfolio.vercel.app
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Одностраничное портфолио: коммерческие и личные проекты, стек и контакты.
+Сделано на Astro без клиентского фреймворка: страница статичная, собственный JavaScript около 4 КБ в gzip.
 
-## 🚀 Project Structure
+![Первый экран](public/og.jpg)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Что внутри
+
+- **Astro 7 + Tailwind v4.** Токены дизайна (цвета, отступы, типографика) лежат в `src/styles/global.css`, компоненты собраны из них.
+- **WebGL-градиенты.** Свой шейдер рисует фон обложки и карточек. Контекст создаётся, когда блок подходит к экрану, и освобождается, когда блок далеко. Если WebGL нет или он работает без видеокарты, остаётся статичный кадр или CSS-свечение.
+- **Рамки устройств на CSS.** MacBook и iPhone свёрстаны без картинок. Скриншоты, склеенные из нескольких экранов, режутся при сборке без пересохранения файлов.
+- **Оптимизация картинок.** Все скриншоты (локальные и с GitHub) проходят через `astro:assets`: WebP, несколько ширин и `srcset`.
+- **Шрифт.** Inter Variable, только кириллица и латиница, с предзагрузкой.
+- **Анимации появления** на IntersectionObserver. Учитывается `prefers-reduced-motion`, без JS всё видно сразу.
+- **Аналитика.** Vercel Web Analytics и Speed Insights.
+
+## Структура
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/     секции страницы, карточки, рамки устройств
+├── data/           контент: проекты, навыки, тексты и ссылки
+├── lib/screen.ts   подготовка скриншотов для рамок устройств
+├── scripts/        WebGL-градиент, анимации, шапка, наклон карточек
+├── styles/         токены и общие стили
+└── pages/index.astro
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Контент правится в `src/data/`: чтобы добавить проект, достаточно дописать объект в `projects.ts`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Запуск
 
-Any static assets, like images, can be placed in the `public/` directory.
+Нужен Node.js 22+.
 
-## 🧞 Commands
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # сборка в ./dist
+npm run preview   # просмотр сборки
+```
 
-All commands are run from the root of the project, from a terminal:
+## Контакты
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Telegram: [@choompuy](https://t.me/choompuy)
+- Почта: choompuy.contact@gmail.com
+- GitHub: [choompuy](https://github.com/choompuy)

@@ -124,6 +124,22 @@
     scroll-behavior: smooth;
   }
 
+  /* После перехода по якорю заголовок раздела не уходит под плавающую шапку.
+     Шапка-плашка занимает сверху около 4.5rem, часть этого места уже даёт padding секции */
+  :root {
+    --header-room: 5rem;
+  }
+  #about,
+  #skills {
+    scroll-margin-top: max(0rem, calc(var(--header-room) - var(--spacing-section)));
+  }
+  #projects {
+    scroll-margin-top: max(0rem, calc(var(--header-room) - var(--spacing-section-sm)));
+  }
+  #contacts {
+    scroll-margin-top: var(--header-room);
+  }
+
   body {
     background: var(--color-page);
     color: var(--color-ink);
@@ -229,12 +245,13 @@
    Набор небольшой, а схемы чередуются, чтобы одна и та же не шла подряд:
    - emerge: всплытие, элемент выплывает вперёд с лёгким 3D-наклоном и малым размытием;
    - focus: из расфокуса, размытие уходит, элемент чуть сжимается до обычного размера;
-   - слова (.st-word): растворение вразнобой или от центра, для крупного текста;
+   - слова (.st-word): проявление вразнобой или от центра, для крупного текста;
    - чипы: выскакивают по очереди с лёгким перелётом;
    - ignite: разгорание заголовка обложки от центра (единственная в своём роде).
    Крупные блоки (карточки, картинки, названия и описания проектов) не анимируются: они и так
-   на виду. Размытие небольшое и идёт мелкими ступенями: на глаз гладко, а пересчётов в разы
-   меньше, чем при плавном блюре. Двигаются только прозрачность и transform, они идут на GPU. */
+   на виду. Размытие (filter) не идёт на GPU, поэтому оно есть только у немногих одиночных
+   элементов и идёт мелкими ступенями. У слов и чипов, которых много, двигаются только
+   прозрачность и transform. */
 :root {
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -347,36 +364,30 @@ html.anim [data-reveal-words]:not(.is-ready) {
 .st-word {
   display: inline-block;
   opacity: 0;
-  filter: blur(0.4rem);
   transform: translateY(0.35em);
 }
 .is-in .st-word {
   opacity: 1;
-  filter: none;
   transform: none;
   transition:
     opacity 1s var(--ease-out) calc(var(--d, 0ms) + var(--i) * 45ms),
-    transform 1s var(--ease-out) calc(var(--d, 0ms) + var(--i) * 45ms),
-    filter 1s steps(12) calc(var(--d, 0ms) + var(--i) * 45ms);
+    transform 1s var(--ease-out) calc(var(--d, 0ms) + var(--i) * 45ms);
 }
 .is-hot .st-word {
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
-/* Чипы выскакивают по очереди: лёгкий перелёт по масштабу и малое размытие ступенями.
+/* Чипы выскакивают по очереди с лёгким перелётом по масштабу.
    Скрипт motion.ts добавляет списку .is-in, --i - номер чипа, --base - общая задержка. */
 html.anim [data-chips] > li {
   opacity: 0;
-  filter: blur(0.3rem);
   transform: scale(0.82) translateY(0.25rem);
 }
 html.anim [data-chips].is-in > li {
   opacity: 1;
-  filter: none;
   transform: none;
   transition:
     opacity 0.7s var(--ease-out) calc(var(--base, 0ms) + var(--i) * 50ms),
-    filter 0.7s steps(8) calc(var(--base, 0ms) + var(--i) * 50ms),
     transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--base, 0ms) + var(--i) * 50ms);
 }
 [data-chips-priority] {

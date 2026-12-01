@@ -12,7 +12,7 @@ export const PHONE_CONTENT_RATIO = 1 / (1 / IPHONE_RATIO - PHONE_BARS.top - PHON
 
 export type ResolvedScreen =
   | { kind: 'empty' }
-  | { kind: 'plain'; src: string; remote: boolean }
+  | { kind: 'plain'; src: string | ImageMetadata }
   | {
       kind: 'sheet'
       img: Awaited<ReturnType<typeof getImage>>
@@ -26,7 +26,7 @@ interface Options {
 
 /**
  * Готовит экран устройства.
- * Обычный скриншот кладётся как есть. Склейку из нескольких экранов (sheet) режем без
+ * Обычный скриншот отдаётся через <Image>: несколько ширин в WebP и srcset. Склейку из нескольких экранов (sheet) режем без
  * пересохранения файла: считаем, какой кусок показать, и двигаем картинку внутри рамки.
  * Скриншот всегда прижат к верху, лишнее обрезается снизу.
  */
@@ -35,12 +35,13 @@ export async function resolveScreen(
   { sheetWidths = [960, 1920], sheetSizes = '44rem' }: Options = {}
 ): Promise<ResolvedScreen> {
   if (!shot.src) return { kind: 'empty' }
-  if (!shot.sheet) return { kind: 'plain', src: shot.src, remote: shot.src.startsWith('http') }
+  if (!shot.sheet) return { kind: 'plain', src: shot.src }
 
   const { index, panels, gap = 0, pad = 0 } = shot.sheet
   const img = await getImage({
     src: shot.src,
-    inferSize: true,
+    // Размеры картинки с GitHub узнаём при сборке, у импорта из src/assets они уже есть
+    inferSize: typeof shot.src === 'string',
     widths: sheetWidths,
     sizes: sheetSizes,
     format: 'webp',
