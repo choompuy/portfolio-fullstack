@@ -5,6 +5,7 @@ import customerRegister from '../assets/screenshots/customer-app/register.webp'
 import customerOtp from '../assets/screenshots/customer-app/otp.webp'
 import crmStorefront from '../assets/screenshots/crm-storefront/storefront.webp'
 import crmCheckout from '../assets/screenshots/crm-storefront/checkout.webp'
+import oneselfScreens from '../assets/screenshots/oneself/screens.webp'
 
 const shot = (repo: string, branch: string, file: string) =>
   `https://raw.githubusercontent.com/choompuy/${repo}/${branch}/docs/screenshots/${file}`
@@ -16,8 +17,8 @@ export const projects: Project[] = [
   {
     title: 'Platform',
     description:
-      '12 таблиц PostgreSQL, 24 RLS-политики и роли admin и superadmin. Аналитика дашбордов считается SQL-функциями, есть модификаторы товаров и загрузка изображений.',
-    stack: ['Next.js 16', 'Supabase', 'PostgreSQL', 'TypeScript', 'Recharts'],
+      'Спроектировал базу и API для сервиса доставки еды: 12 таблиц, 24 RLS-политики, роли admin и superadmin. Аналитику дашбордов считают SQL-функции, а не клиент.',
+    stack: ['Next.js 16', 'Supabase', 'PostgreSQL', 'TypeScript', 'Zod', 'Recharts'],
     year: '2026',
     hue: '#8a5a4a',
     devices: {
@@ -34,8 +35,8 @@ export const projects: Project[] = [
   {
     title: 'Customer App',
     description:
-      'Клиентское веб-приложение с входом по телефону: двухшаговый OTP, hCaptcha, сессии и UI-компоненты на Tailwind v4.',
-    stack: ['Next.js 16', 'TypeScript', 'RTK Query', 'Tailwind v4', 'hCaptcha'],
+      'Вход по телефону в два шага: OTP, hCaptcha, таймер повтора. Собрал UI-кит из 12 компонентов и перевёл приложение с мок-API на реальный бэкенд.',
+    stack: ['Next.js 16', 'TypeScript', 'RTK Query', 'React Hook Form', 'Tailwind v4'],
     year: '2026',
     hue: '#5d6190',
     devices: {
@@ -50,7 +51,7 @@ export const projects: Project[] = [
   {
     title: 'CRM Storefront',
     description:
-      'Frontend клиентской витрины на React и Inertia: корзина, чекаут и конфигуратор товаров с мобильной адаптацией.',
+      'Работал в команде из 6 человек. Сделал корзину и чекаут целиком, от контроллера Laravel до страниц на React, и вынес конфигуратор товаров в отдельный хук.',
     stack: ['React', 'TypeScript', 'Inertia.js', 'Laravel 12', 'Tailwind'],
     year: '2026',
     hue: '#85703c',
@@ -62,10 +63,27 @@ export const projects: Project[] = [
     layout: 'half',
   },
   {
+    title: 'OneSelf',
+    description:
+      'Единственный frontend-разработчик в команде из 6. Сверстал пять разделов по макетам из Figma, сделал запись через календарь и панель чата с заказами.',
+    stack: ['React', 'JavaScript', 'MobX', 'React Query', 'Socket.IO', 'SCSS'],
+    year: '2022–2023',
+    hue: '#4d6699',
+    devices: {
+      mac: { src: oneselfScreens },
+    },
+    group: 'commercial',
+    layout: 'wide',
+    intro: {
+      title: 'OneSelf',
+      lead: 'Соцсеть для мастеров с записью по календарю',
+    },
+  },
+  {
     title: 'StreamQueue',
     description:
-      'Node.js сервис на Express 5: заказ треков за баллы канала Twitch, поиск и проверка на YouTube, живая очередь в панели через SSE и оверлей для OBS.',
-    stack: ['Node.js', 'TypeScript', 'Express', 'SSE', 'Twitch API'],
+      'Зрители заказывают песни за баллы канала, сервис проверяет видео на YouTube и ведёт очередь. Twitch подключён напрямую, панель обновляется через SSE. Есть тесты и CI.',
+    stack: ['Node.js', 'TypeScript', 'Express 5', 'SSE', 'Twitch EventSub', 'YouTube API'],
     year: '2026',
     hue: '#6e5b9a',
     devices: {
@@ -90,13 +108,14 @@ export const projects: Project[] = [
   {
     title: 'VueWeather',
     description:
-      'Демо дашборда прогноза погоды: графики Chart.js, типизированный API, кэш запросов, состояние в URL.',
-    stack: ['Vue 3', 'TypeScript', 'Vite', 'Vue Router', 'Chart.js'],
+      'Прогноз на три дня и по часам, графики по 8 метрикам. Ответы API кэшируются, а город и выбранный день хранятся в URL.',
+    stack: ['Vue 3', 'TypeScript', 'Vite', 'PrimeVue', 'Chart.js'],
     year: '2025',
     hue: '#4a7d9a',
     group: 'personal',
-    layout: 'third',
+    layout: 'half',
     href: 'https://github.com/choompuy/vue-weather',
+    demo: 'https://vue-weather-plum.vercel.app/',
     devices: {
       mac: { src: shot('vue-weather', 'main', 'dark.png') },
       phones: [
@@ -108,35 +127,14 @@ export const projects: Project[] = [
     },
   },
   {
-    title: 'ProjectPaper',
-    description:
-      'SaaS для управления проектами с real-time синхронизацией, системой ролей RBAC и двумя видами задач - Board/Table.',
-    stack: ['Next.js', 'TypeScript', 'Firebase', 'Redux'],
-    year: '2024',
-    hue: '#66727f',
-    group: 'personal',
-    layout: 'third',
-    href: 'https://github.com/choompuy/nextjs-projectpaper',
-    devices: {
-      mac: { src: shot('nextjs-projectpaper', 'master', 'tasks-board.png') },
-      phones: [
-        {
-          src: shot('nextjs-projectpaper', 'master', 'mobile.png'),
-          sheet: { index: 1, panels: 3, gap: 10 },
-          bar: { top: '#f6f6f6', bottom: '#f3f3f3' },
-        },
-      ],
-    },
-  },
-  {
     title: 'Tourist Guide',
     description:
-      'Мобильный гид по достопримечательностям (магистерская, ДВФУ): каталог с фильтрами, карта с кастомными маркерами, маршруты через Google Directions.',
-    stack: ['React Native', 'Expo', 'Firebase', 'Google Maps'],
+      'Магистерская работа в ДВФУ: офлайн-каталог достопримечательностей и маршруты через Google Directions.',
+    stack: ['React Native', 'Expo', 'Firebase', 'Redux Toolkit', 'Google Maps'],
     year: '2025',
     hue: '#6f7d44',
     group: 'personal',
-    layout: 'third',
+    layout: 'half',
     href: 'https://github.com/choompuy/reactnative-attractionsguide',
     devices: {
       phones: [

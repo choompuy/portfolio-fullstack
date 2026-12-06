@@ -4,7 +4,7 @@ export const site = {
   name: 'Васильев Айхал',
   role: 'Fullstack Developer',
   tagline:
-    'Беру фичу целиком: от схемы БД и API до интерфейса. Делаю админки, дашборды и сервисы доставки',
+    'Беру фичу целиком: от схемы БД и API до интерфейса. Больше года делаю продукты в стартапах',
   status: 'Открыт к предложениям',
   techCard: {
     title: 'Технологии',
@@ -17,18 +17,18 @@ export const site = {
     layers: [
       {
         title: 'Данные',
-        text: 'PostgreSQL в Supabase: схема на 12 таблиц, 24 RLS-политики, роли admin и superadmin. Аналитику для дашбордов считаю SQL-функциями, а не на клиенте.',
+        text: 'PostgreSQL в Supabase: 12 таблиц и 24 RLS-политики, у каждого ресторана изолированные данные. Аналитику для дашбордов считают SQL-функции, а не клиент.',
         projects: ['Platform'],
       },
       {
         title: 'API',
-        text: 'Серверная логика на Next.js и Express 5: валидация входа на Zod, загрузка изображений, Twitch и YouTube API, живая очередь через SSE.',
+        text: 'REST API на Next.js и Express 5: проверка ролей на сервере, валидация на Zod, загрузка изображений. Интеграции с Twitch и YouTube, живая очередь через SSE.',
         projects: ['Platform', 'StreamQueue'],
       },
       {
         title: 'Интерфейс',
-        text: 'React и Next.js: дашборды с таблицами и графиками, формы, корзина и чекаут, вход по телефону с OTP. Состояние на Redux Toolkit, адаптив под телефон.',
-        projects: ['Customer App', 'CRM Storefront'],
+        text: 'React и Next.js: дашборды, корзина и чекаут, вход по телефону с OTP, свой UI-кит. Состояние на RTK Query и Zustand, формы на React Hook Form.',
+        projects: ['Customer App', 'CRM Storefront', 'OneSelf'],
       },
     ],
   },
