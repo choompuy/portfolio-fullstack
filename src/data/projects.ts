@@ -87,7 +87,7 @@ export const projects: Project[] = [
     year: '2026',
     hue: '#6e5b9a',
     devices: {
-      mac: { src: shot('stream-queue', 'main', 'main.png') },
+      mac: { src: shot('stream-queue', 'main', 'main.png'), ratio: 16 / 9 },
       phones: [
         {
           src: shot('stream-queue', 'main', 'mobile.png'),

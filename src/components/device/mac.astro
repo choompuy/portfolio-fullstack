@@ -1,7 +1,16 @@
+---
+interface Props {
+  /** Пропорции экрана, по умолчанию как у экрана MacBook 3024×1964 */
+  ratio?: number
+}
+
+const { ratio = 3024 / 1964 } = Astro.props
+---
+
 <div class="mac">
   <div class="lid">
     <i class="cam"></i>
-    <div class="screen">
+    <div class="screen" style={`aspect-ratio:${ratio}`}>
       <slot />
       <i class="sheen"></i>
     </div>
@@ -41,7 +50,6 @@
   .screen {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 3024 / 1964;
     border-radius: 0.7cqw;
     background: #000;
   }

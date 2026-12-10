@@ -10,6 +10,8 @@ export interface Shot {
   sheet?: { index: number; panels: number; gap?: number; pad?: number }
   /** Цвета полос над и под скриншотом в iPhone: берут из верхней и нижней кромки картинки */
   bar?: { top?: string; bottom?: string }
+  /** Пропорции экрана Mac (ширина / высота), если скриншот не 16:10 как у настоящего MacBook */
+  ratio?: number
 }
 
 export interface Devices {
